@@ -42,7 +42,10 @@ def read_czi(path) -> np.ndarray:
     # This will return a numpy array with different data indexed by
     # [?,?,channel,frame,z,x,y,?]
     image = imread(path)
-    image = image[0, 0, :, :, :, :, :, 0].astype(np.float64)
+    if len(image.shape) == 8:
+        image = image[0, 0, :, :, :, :, :, 0].astype(np.float64)
+    elif len(image.shape) == 6:
+        image = image[:, :, :, :, :, 0].astype(np.float64)
     # image = image / np.max(image)
     # Image is now indexed by [channel, frame, z, y, x] and normalized.
 

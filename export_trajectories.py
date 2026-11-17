@@ -12,10 +12,10 @@ from sklearn.preprocessing import PowerTransformer
 from hmmlearn import hmm
 
 # Where the per-cell CSVs are read from and where the annotated ones are written.
-INPUT_DIRECTORY = 'high_speed_output'
-OUTPUT_DIRECTORY = 'high_speed_trajectories'
-GMM_SUMMARY_PATH = 'high_speed_trajectories/gmm_components.csv'
-COMBINED_TRAJECTORY_PATH = 'high_speed_trajectories/all_trajectories.csv'
+INPUT_DIRECTORY = 'output'
+OUTPUT_DIRECTORY = 'trajectories'
+GMM_SUMMARY_PATH = 'trajectories/gmm_components.csv'
+COMBINED_TRAJECTORY_PATH = 'trajectories/all_trajectories.csv'
 
 # ── Batch definitions ─────────────────────────────────────────────────────
 # Each key is a phenotype name and each value is the list of YV strain names
@@ -31,8 +31,9 @@ BATCHES = {
     'Cin8-RK kip1∆ CENIV': ['YV3663', 'YV3673', 'YV3682', 'YV3700'],
     'Ase1-7A CENIV': ['YV3744', 'YV3748', 'YV3841', 'YV3844'],
     'WT CENXV': ['YV4228', 'YV4232'],
-    'Cin8-RK kip1∆ CENXV': ['YV4235', 'YV4240'],
+    'Cin8-RK kip1∆ CENXV': ['YV4236', 'YV4235', 'YV4240'],
     'Ase1-7A CENXV': ['YV4243', 'YV4305'],
+    'Mcm21∆ CENIV': ['YV3912'],
 }
 
 # The centromere names that may appear at the end of a batch name.
