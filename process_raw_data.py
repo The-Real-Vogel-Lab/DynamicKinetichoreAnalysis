@@ -537,6 +537,7 @@ if __name__ == '__main__':
 
     processed_dataframes = {}
     for cell_entry_path in tqdm.tqdm(DATABASE_FILE_PATHS):
+        errors = []
         try:
             df = process_database_cell(cell_entry_path)
             cell_id = load_json(cell_entry_path)['cell_id']
@@ -546,10 +547,15 @@ if __name__ == '__main__':
             os.makedirs(output_dir, exist_ok=True)
             df.to_csv(os.path.join(output_dir, f"{cell_id}.csv"))
         except DatabaseExtractionException as e:
-            print("Error reading database json file:", cell_entry_path)
+            errors.append((cell_entry_path, e))
             continue
         except Exception as e:
-            print(f"Error Processing file at: {cell_entry_path}")
-            print(e, '\n')
+            errors.append((cell_entry_path, e))
             continue
             # raise e
+
+        if len(errors) > 0:
+            print(f"Encountered {len(errors)} errors while processing database entries for:")
+            print(np.array([cp for cp, e in errors]))
+            for path, error in errors:
+                print(f"\t{path}: {error}")

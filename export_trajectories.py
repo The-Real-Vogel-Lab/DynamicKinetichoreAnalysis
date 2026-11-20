@@ -35,6 +35,7 @@ BATCHES = {
     'Ase1-7A CENXV': ['YV4243', 'YV4305'],
     'Mcm21∆ CENIV': ['YV3912'],
     'Mcm21∆ Cin8-RK kip1∆ CENXV': ['YV3916'],
+    'Mcm21∆ Ase1-7A CENIV': ['YV3939'],
 }
 
 # The centromere names that may appear at the end of a batch name.
