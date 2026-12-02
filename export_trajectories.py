@@ -1,6 +1,3 @@
-
-TIME_STEP = 5 # seconds.
-
 """Annotate the tension states based on the centromere separation and spindle length."""
 import os
 import numpy as np
@@ -11,11 +8,13 @@ from sklearn.mixture import GaussianMixture, BayesianGaussianMixture
 from sklearn.preprocessing import PowerTransformer
 from hmmlearn import hmm
 
+TIME_STEP = 5 # seconds.
+
 # Where the per-cell CSVs are read from and where the annotated ones are written.
-INPUT_DIRECTORY = 'output'
-OUTPUT_DIRECTORY = 'trajectories'
-GMM_SUMMARY_PATH = 'trajectories/gmm_components.csv'
-COMBINED_TRAJECTORY_PATH = 'trajectories/all_trajectories.csv'
+INPUT_DIRECTORY = 'early_metaphase_output'
+OUTPUT_DIRECTORY = 'early_metaphase_trajectories'
+GMM_SUMMARY_PATH = 'early_metaphase_trajectories/gmm_components.csv'
+COMBINED_TRAJECTORY_PATH = 'early_metaphase_trajectories/all_trajectories.csv'
 
 # ── Batch definitions ─────────────────────────────────────────────────────
 # Each key is a phenotype name and each value is the list of YV strain names
